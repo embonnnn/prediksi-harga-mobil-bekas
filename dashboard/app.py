@@ -1,30 +1,17 @@
-from pathlib import Path
-import joblib
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import seaborn as sns
 import streamlit as st
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 st.set_page_config(
     page_title="Estimasi Harga Mobil Bekas - Kelompok 4",
     page_icon="🚗",
     layout="wide",
 )
-
-# --- LOAD MODEL & DATA ---
-@st.cache_resource
-def load_model():
-    candidates = [
-        Path("dashboard/model_harga_mobil.joblib"),
-        Path("model_harga_mobil.joblib"),
-    ]
-    for path in candidates:
-        if path.exists():
-            return joblib.load(path)
-    raise FileNotFoundError(
-        "File model_harga_mobil.joblib tidak ditemukan di folder dashboard/."
-    )
 
 
 @st.cache_data
@@ -36,11 +23,34 @@ def load_data():
     return df
 
 
+@st.cache_resource
+def train_model(df):
+    fitur_numerik = ["year", "car_age", "km_driven"]
+    fitur_kategori = ["brand", "fuel", "seller_type", "transmission", "owner"]
+    X = df[fitur_numerik + fitur_kategori]
+    y = df["selling_price"]
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("num", StandardScaler(), fitur_numerik),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), fitur_kategori),
+        ]
+    )
+    pipe = Pipeline(
+        [
+            ("preprocessor", preprocessor),
+            ("model", RandomForestRegressor(n_estimators=200, random_state=42)),
+        ]
+    )
+    pipe.fit(X, y)
+    return pipe
+
+
 try:
-    model = load_model()
     df = load_data()
+    model = train_model(df)
 except Exception as e:
-    st.error(f"Gagal memuat model atau dataset: {e}")
+    st.error(f"Gagal memuat dataset atau melatih model: {e}")
     st.stop()
 
 # --- HEADER ---
@@ -58,9 +68,15 @@ seller_types = sorted(df["seller_type"].unique().tolist())
 transmissions = sorted(df["transmission"].unique().tolist())
 owners = sorted(df["owner"].unique().tolist())
 
-brand = st.sidebar.selectbox("Merek (Brand)", brands, index=brands.index("Maruti") if "Maruti" in brands else 0)
-year = st.sidebar.slider("Tahun Produksi", int(df["year"].min()), int(df["year"].max()), 2016)
-km_driven = st.sidebar.number_input("Jarak Tempuh (km)", min_value=0, max_value=600000, value=45000, step=5000)
+brand = st.sidebar.selectbox(
+    "Merek (Brand)", brands, index=brands.index("Maruti") if "Maruti" in brands else 0
+)
+year = st.sidebar.slider(
+    "Tahun Produksi", int(df["year"].min()), int(df["year"].max()), 2016
+)
+km_driven = st.sidebar.number_input(
+    "Jarak Tempuh (km)", min_value=0, max_value=600000, value=45000, step=5000
+)
 fuel = st.sidebar.selectbox("Bahan Bakar", fuels)
 seller_type = st.sidebar.selectbox("Jenis Penjual", seller_types)
 transmission = st.sidebar.selectbox("Transmisi", transmissions)
@@ -155,4 +171,3 @@ with c_right:
         - **Pengembangan Lanjutan:** Tambahkan fitur kapasitas mesin (CC) dan varian/kelas mobil, serta perbesar dataset untuk meningkatkan akurasi estimasi.
         """
     )
-
