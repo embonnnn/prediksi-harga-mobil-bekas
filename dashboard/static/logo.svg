@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="AutoValue">
+  <rect x="0" y="0" width="40" height="40" rx="10" fill="#5E5CE6"/>
+  <path d="M9 27.5 16.5 20l5 3.8L30 14.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30" cy="14.5" r="2.6" fill="#FFFFFF"/>
+  <text x="49" y="27" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23.5" font-weight="700" letter-spacing="-0.6" fill="#6E6AE8">AutoValue</text>
+</svg>
