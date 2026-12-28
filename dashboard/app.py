@@ -333,6 +333,8 @@ CSS_BODY = """
 html, body, .stApp { font-family: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif; }
 .stApp { background: var(--bg); color: var(--text); }
 .block-container { max-width: 1440px; }
+/* Rapatkan jarak kosong di atas judul agar konten tidak terlalu turun (semua halaman). */
+[data-testid="stMainBlockContainer"] { padding-top: 1.5rem !important; }
 /* Area gulir utama selalu menyisakan ruang scrollbar agar konten tidak bergeser
    horizontal saat berpindah antara halaman yang panjang dan yang pendek. */
 [data-testid="stMain"] { scrollbar-gutter: stable; }
