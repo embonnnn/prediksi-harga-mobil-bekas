@@ -31,7 +31,7 @@ DATA_URL = (
     "https://raw.githubusercontent.com/embonnnn/prediksi-harga-mobil-bekas/main/"
     "data/DATASET%20TERBARU%20MOBIL%20BEKAS.csv"
 )
-FEEDBACK_URL = "https://github.com/embonnnn/prediksi-harga-mobil-bekas/issues/new"
+
 
 NUM_FEATURES = ["year", "car_age", "km_driven"]
 CAT_FEATURES = ["brand", "fuel", "seller_type", "transmission", "owner"]
@@ -351,38 +351,6 @@ code, pre, kbd { font-family: 'Geist Mono', 'Cascadia Mono', Consolas, monospace
 }
 [data-testid="stExpandSidebarButton"]:hover { background: var(--panel); border-color: var(--border); }
 [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] { color: var(--muted) !important; }
-
-/* Tautan aksi di bilah atas, tepat di samping menu Streamlit (⋮). */
-[data-testid="stElementContainer"]:has(.topbar-action-wrap) {
-  position: fixed !important;
-  top: 14px !important;
-  right: 48px !important;
-  z-index: 999991;
-  margin: 0 !important;
-  padding: 0 !important;
-  height: auto !important;
-  width: auto !important;
-}
-.topbar-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  height: 25px;
-  padding: 0 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--card);
-  color: var(--muted) !important;
-  font-size: 0.78rem;
-  font-weight: 550;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none !important;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.topbar-action:hover { background: var(--panel); color: var(--text) !important; }
-.topbar-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.topbar-action svg { width: 14px; height: 14px; flex: 0 0 14px; }
 
 /* ---------- Sidebar ---------- */
 section[data-testid="stSidebar"] { background: var(--sidebar); border-right: 1px solid var(--border); }
@@ -748,21 +716,6 @@ def page_header(
             filter_toolbar(vals)
         elif link_page is not None:
             st.page_link(link_page, label=link_label, icon=link_icon, width="stretch")
-
-
-def topbar_link(label: str, href: str, tooltip: str = "") -> None:
-    """Tautan kecil di bilah atas (di samping menu Streamlit ⋮)."""
-    st.markdown(
-        '<div class="topbar-action-wrap">'
-        f'<a class="topbar-action" href="{html.escape(href)}" target="_blank" rel="noopener noreferrer"'
-        f' title="{html.escape(tooltip)}">'
-        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
-        '<path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7'
-        'C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3'
-        'c.5-.4.5-1.1.1-1.4z"/></svg>'
-        f'<span>{html.escape(label)}</span></a></div>',
-        unsafe_allow_html=True,
-    )
 
 
 # =============================================================================
@@ -1507,11 +1460,6 @@ def render_model_page() -> None:
     worst = bs.loc[worst_idx]
     best = bs.loc[best_idx]
 
-    topbar_link(
-        "Betulin Fitur",
-        FEEDBACK_URL,
-        "Laporkan bug atau usulkan perbaikan fitur (membuka GitHub Issues)",
-    )
     page_header(
         "Aktual vs Prediksi",
         f"Evaluasi model pada {art['n_test']} data uji (20% data) yang tidak dipakai saat pelatihan. "
